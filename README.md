@@ -17,12 +17,11 @@ Then, clone this repository and install it with
 
 ```bash
 git clone git@github.com:digital-synthesis-lab/2025-compression-data.git
-cd 2025-quests-data
+cd 2025-compression-data
 pip install -e .
 ```
 
 This should install all dependencies (see [pyproject.toml](pyproject.toml)) to reproduce the data in the manuscript.
-For full reproducibility, all packages used when producing the results of this work are given in the [environment.txt](environment.txt) file.
 
 To download the raw data that has all the results for this paper (and the required data for analysis), simply run
 
@@ -33,32 +32,69 @@ chmod +x download.sh
 
 in the root of the repository.
 While some of the data is already available in the repository, most of the raw data is too large for GitHub.
-Thus, part of the raw data that reproduces the paper is hosted on Zenodo for persistent storage (DOI: [10.5281/zenodo.15025644](https://doi.org/10.5281/zenodo.15025644)).
+Thus, part of the raw data that reproduces the paper is hosted on Zenodo for persistent storage (DOI: [10.5281/zenodo.17536234](https://doi.org/10.5281/zenodo.17536234)).
 
 ## Data and Code Description
 
 After downloading the raw data folder, the results will exhibit all data from the paper.
-The `data` folder is sorted by section of the paper (01 through 05) and supplementary information (A01 through A11).
-Its structure is the following:
+The tarfile is sorted by dataset, with the following structure:
 
 ```
-    data/
-    ├── 02-Aluminum
-    ├── 02-GAP20
-    ├── 02-rMD17
-    ├── 04-TM23
-    ├── 05-Cu
-    ├── 05-Ta
-    ├── A08-Denoiser
-    ├── A11-Cu
-    ├── A11-QTB
-    └── A11-Sn
+data/
+├── GAP20
+│   ├── Fullerenes
+│   │   ├── dH
+│   │   ├── SevenNet
+│   │   ├── test
+│   │   ├── train
+│   │   └── val
+│   ├── Nanotubes
+│   │   └── ...
+│   ├── Graphene
+│   │   └── ...
+├── TM23
+│   ├── Ag
+│   │   ├── data_cold
+│   │   ├── data_warm
+│   │   ├── dH_cold
+│   │   ├── dH_warm
+│   │   ├── SevenNet
+│   │   └── test
+│   ├── Au
+│   │   └── ...
+│   ├── Cd
+│   │   └── ...
+│   ├── Co
+│   │   └── ...
+│   ├── Ir
+│   │   └── ...
+│   ├── Pd
+│   │   └── ...
+│   ├── Ti
+│   │   └── ...
+
+data_csv/
 ```
 
-The notebooks in folder `nbs` contain all code to reproduce the figures from the raw data.
-Examples on how to generate the data can be found at the [QUESTS package](https://github.com/dskoda/quests).
+The tarfile contains files of the following formats:
+
+- Training, testing and validation XYZ files generated for model training.
+- Training logs of every model trained
+- Delta entropy calculations of each compressed dataset with respect to the full dataset.
+- CSV files containing the post-processed results from the analysis, which are used for plotting all figures in the manuscript.
 
 ### Citing
+
+If you use the algorithms/benchmarks for compressing datasets in this work, please cite the following preprint:
+
+```bibtex
+@article{yu2025compression,
+    title = {Maximizing Efficiency of Dataset Compression for Machine Learning Potentials With Information Theory},
+    author = {Yu, Benjamin, and Lordi, Vincenzo and Schwalbe-Koda, Daniel},
+    year = {2025},
+    journal = {arXiv},
+}
+```
 
 If you use QUESTS or its data/examples in a publication, please cite the following paper:
 
@@ -77,12 +113,10 @@ If you use QUESTS or its data/examples in a publication, please cite the followi
 
 ## License
 
-This repository is distributed under the following license: BSD-3
+This repository is distributed under the following license: MIT
 
-All new contributions must be made under this license.
-
-SPDX: BSD-3-Clause
+SPDX: MIT
 
 ## Acknowledgements
 
-This work was initially produced under the auspices of the U.S. Department of Energy by Lawrence Livermore National Laboratory under Contract DE-AC52-07NA27344, with support from LLNL's LDRD program under tracking codes 22-ERD-055 and 23-SI-006.
+This work was supported by the U.S. Department of Energy, Office of Science, Office of Basic Energy Sciences under Award Number DE-SC0025642.
