@@ -1,0 +1,28 @@
+[build-system]
+requires = ["setuptools", "setuptools-scm"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "2025-compression-data"
+version = "2025.11.06"
+description = "Data and Notebooks for: Maximizing Efficiency of Dataset Compression for Machine Learning Potentials With Information Theory"
+authors = [{name = "Benjamin Yu, Daniel Schwalbe-Koda", email = "dskoda@ucla.edu"}]
+readme = "README.md"
+license = { file = "LICENSE" }
+requires-python = ">=3.9"
+keywords = ["machine-learning", "neural-networks", "atomistic-simulation", "information-theory"]
+dependencies = [
+    "numpy",
+    "scipy",
+    "pandas",
+    "ase",
+    "scikit-learn",
+    "seaborn",
+    "matplotlib",
+]
+
+[project.urls]
+Homepage = "https://github.com/digital-synthesis-lab/2025-compression-data"
+
+[tool.setuptools]
+packages = ["compression_data"]
