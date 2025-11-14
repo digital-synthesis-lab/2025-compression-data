@@ -1,7 +1,7 @@
 # Data and Notebooks for: "Maximizing Efficiency of Dataset Compression for Machine Learning Potentials With Information Theory"
 
 - Data: [![Data](https://zenodo.org/badge/DOI/10.5281/zenodo.17536234.svg)](https://doi.org/10.5281/zenodo.17536234)
-- Notebooks: [![DOI](https://zenodo.org/badge/947665775.svg)](https://doi.org/10.5281/zenodo.15026064)
+- Notebooks: [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.17602768.svg)](https://doi.org/10.5281/zenodo.17602768)
 
 This repository contains the notebooks to reproduce the paper:
 
@@ -94,7 +94,9 @@ If you use the algorithms/benchmarks for compressing datasets in this work, plea
     title = {Maximizing Efficiency of Dataset Compression for Machine Learning Potentials With Information Theory},
     author = {Yu, Benjamin, and Lordi, Vincenzo and Schwalbe-Koda, Daniel},
     year = {2025},
-    journal = {arXiv},
+    journal = {arXiv:2511.10561},
+    url = {https://doi.org/10.48550/arXiv.2511.10561},
+    doi = {10.48550/arXiv.2511.10561},
 }
 
 @article{schwalbekoda2025information,
